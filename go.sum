@@ -1,7 +1,7 @@
 github.com/crgimenes/filo v0.1.5 h1:4QvSVV2Ga5SESoL/7drQsb2pPK2Pwwgt8ZCvlS1QxZ0=
 github.com/crgimenes/filo v0.1.5/go.mod h1:at6YbdrYygETZYeRNlqb5MwDHudvAnCHRIlMnfhaM14=
-github.com/crgimenes/glaze v0.0.87 h1:ieEQuC80ZRXf0vy3tFlQeCC/0CkzzwELOY6GQVLYXP0=
-github.com/crgimenes/glaze v0.0.87/go.mod h1:41rd4sKUekbjd2w9vUSKO4JBf0WKdR1wd+gud5S/agk=
+github.com/crgimenes/glaze v0.0.88 h1:rMxceN2aoLILnLaumQbslFjEi6q2hGLhUJ7XFf2liyk=
+github.com/crgimenes/glaze v0.0.88/go.mod h1:41rd4sKUekbjd2w9vUSKO4JBf0WKdR1wd+gud5S/agk=
 github.com/crgimenes/minigui v0.1.17 h1:BdLRw9m/2CkHunqtaj5vtgROq0ZPZW1opwFGOVXjArA=
 github.com/crgimenes/minigui v0.1.17/go.mod h1:+oaCim66qqelttGOv2mGWU4qgVdZgGoCHjF6cgHafDY=
 github.com/crgimenes/native v0.1.18 h1:zn0fFlskRWue3UOKhrhuedt07j+XX7wWceNRHEWiTGM=

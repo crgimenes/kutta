@@ -1,14 +1,14 @@
 module kutta
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/crgimenes/filo v0.1.5
 	github.com/crgimenes/glaze v0.0.88
 	github.com/crgimenes/minigui v0.1.17
 	github.com/crgimenes/native v0.1.18
-	github.com/hajimehoshi/ebiten/v2 v2.10.6
-	golang.org/x/image v0.48.0
+	github.com/hajimehoshi/ebiten/v2 v2.10.7
+	golang.org/x/image v0.49.0
 )
 
 require (
@@ -18,6 +18,6 @@ require (
 	github.com/go-text/typesetting v0.3.5 // indirect
 	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )

@@ -62,3 +62,45 @@ func TestPointerFirstFrameIsNotARelease(t *testing.T) {
 		t.Error("an idle first frame should not report a release")
 	}
 }
+
+// The second finger of a pinch lifts minigui's pointer, which reads here as a
+// release; it must not also count as a bare click that selects or clears.
+func TestPinchReleaseIsNoClick(t *testing.T) {
+	var p pointer
+
+	p.set(10, 10, true, true)
+	p.setPinch(0, 0, 0)
+	p.set(10, 10, false, false)
+	p.setPinch(1, 60, 10)
+	if !p.released || !p.pinched {
+		t.Fatalf("second finger landing: released=%v pinched=%v, want both", p.released, p.pinched)
+	}
+
+	p.set(10, 10, false, false)
+	p.setPinch(0, 0, 0)
+	if !p.pinched {
+		t.Error("pinched should hold after the fingers lift, until the next press")
+	}
+
+	p.set(30, 30, true, true)
+	p.setPinch(0, 0, 0)
+	if p.pinched {
+		t.Error("a fresh press should start clean")
+	}
+}
+
+func TestZoomInputPinchAnchorsBetweenFingers(t *testing.T) {
+	g := &Game{}
+	g.ptr.setPinch(1.25, 100, 80)
+
+	factor, x, y, ok := g.zoomInput(5, 5, true)
+	if !ok || factor != 1.25 || x != 100 || y != 80 {
+		t.Errorf("zoomInput = (%v, %v, %v, %v), want (1.25, 100, 80, true)", factor, x, y, ok)
+	}
+
+	g.ptr.setPinch(1.25, -10, 80)
+	_, _, _, ok = g.zoomInput(5, 5, true)
+	if ok {
+		t.Error("a pinch centred outside the canvas should not zoom it")
+	}
+}

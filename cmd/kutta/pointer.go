@@ -18,6 +18,10 @@ type pointer struct {
 	pressed  bool // went down this frame
 	released bool // came up this frame
 
+	pinch          float64 // two-finger zoom factor this frame; 0 when no pinch
+	pinchX, pinchY float64
+	pinched        bool // a pinch happened since the last press, so its release is no click
+
 	wasDown bool
 }
 
@@ -26,6 +30,16 @@ type pointer struct {
 func (p *pointer) sample() {
 	in := ui.InputFromEbiten()
 	p.set(int(in.MouseX), int(in.MouseY), in.MouseDown, in.MouseClicked)
+	p.setPinch(in.Pinch, in.PinchX, in.PinchY)
+}
+
+// setPinch records this frame's pinch after set, which has already cleared
+// pinched on a fresh press.
+func (p *pointer) setPinch(factor, x, y float64) {
+	p.pinch, p.pinchX, p.pinchY = factor, x, y
+	if factor > 0 {
+		p.pinched = true
+	}
 }
 
 // set records one frame of pointer state and derives the release edge from the
@@ -35,6 +49,9 @@ func (p *pointer) set(x, y int, down, pressed bool) {
 	p.x, p.y = x, y
 	p.down = down
 	p.pressed = pressed
+	if pressed {
+		p.pinched = false
+	}
 	p.released = p.wasDown && !down
 	p.wasDown = down
 }

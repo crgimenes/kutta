@@ -96,17 +96,17 @@ func (g *Game) clearBackdrop() {
 	g.backdropPosMode = false
 }
 
-// handleBackdropInput drives move (drag) and scale (wheel, anchored at the
-// cursor) of the backdrop image while position mode is active. It reports
+// handleBackdropInput drives move (drag) and scale (wheel or pinch, anchored
+// at the cursor or between the fingers) of the backdrop image while position mode is active. It reports
 // whether it consumed the input, so the caller skips camera pan, object
 // dragging and the pen tool for that frame.
 func (g *Game) handleBackdropInput(mx, my float64, inCanvas bool) bool {
 	if !g.backdropPosMode || g.backdrop == nil {
 		return false
 	}
-	_, dy := ebiten.Wheel()
-	if dy != 0 && inCanvas {
-		g.scaleBackdropAt(mx, my, 1+dy*0.1)
+	factor, zx, zy, zoom := g.zoomInput(mx, my, inCanvas)
+	if zoom {
+		g.scaleBackdropAt(zx, zy, factor)
 	}
 	if g.ptr.pressed && inCanvas {
 		g.backdropDragging = true

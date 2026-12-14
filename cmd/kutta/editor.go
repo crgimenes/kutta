@@ -232,9 +232,9 @@ func (g *Game) editorInput() {
 		return
 	}
 
-	_, dy := ebiten.Wheel()
-	if dy != 0 && inCanvas {
-		g.cam.zoomAt(fmx, fmy, 1+dy*0.1)
+	factor, zx, zy, zoom := g.zoomInput(fmx, fmy, inCanvas)
+	if zoom {
+		g.cam.zoomAt(zx, zy, factor)
 	}
 
 	if g.ptr.pressed && inCanvas {
@@ -248,11 +248,22 @@ func (g *Game) editorInput() {
 	}
 	if g.ptr.released {
 		// A bare click that grabbed nothing selects (or clears) the object.
-		if g.dragK == dragNone && !g.dragMoved && inCanvas {
+		if g.dragK == dragNone && !g.dragMoved && inCanvas && !g.ptr.pinched {
 			g.selectAt(fmx, fmy)
 		}
 		g.dragK = dragNone
 	}
+}
+
+// zoomInput is this frame's zoom: the wheel anchored at the pointer, or a
+// two-finger pinch anchored between the fingers.
+func (g *Game) zoomInput(fmx, fmy float64, inCanvas bool) (factor, x, y float64, ok bool) {
+	if g.ptr.pinch > 0 {
+		x, y = g.ptr.pinchX, g.ptr.pinchY
+		return g.ptr.pinch, x, y, x >= 0 && x < simW && y >= 0 && y < simH
+	}
+	_, dy := ebiten.Wheel()
+	return 1 + dy*0.1, fmx, fmy, dy != 0 && inCanvas
 }
 
 // animateKeys handles the keyframe, clipboard and loop-length shortcuts in
@@ -1156,9 +1167,9 @@ func (g *Game) drawInput() {
 	fmx, fmy := g.ptr.posF()
 	inCanvas := mx >= 0 && mx < simW && my >= 0 && my < simH
 
-	_, dy := ebiten.Wheel()
-	if dy != 0 && inCanvas {
-		g.cam.zoomAt(fmx, fmy, 1+dy*0.1)
+	factor, zx, zy, zoom := g.zoomInput(fmx, fmy, inCanvas)
+	if zoom {
+		g.cam.zoomAt(zx, zy, factor)
 	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) {
 		g.cancelDraft()
@@ -1795,11 +1806,11 @@ func (g *Game) drawEditorPanels(screen *ebiten.Image) {
 	g.gui.Render(screen) // the minigui toolbar
 	if g.drawing {
 		drawString(screen, fmt.Sprintf("PEN  %d points   click: corner   click+drag: curve   click the green box (or Enter): close", len(g.draftPts)), 16, top+44, colObjSel)
-		drawString(screen, "Esc: cancel   wheel: zoom", 16, top+64, colLabel)
+		drawString(screen, "Esc: cancel   wheel/pinch: zoom", 16, top+64, colLabel)
 		return
 	}
 	if g.backdropPosMode && g.backdrop != nil {
-		drawString(screen, "REFERENCE  drag: move   wheel: scale about cursor", 16, top+44, colObjSel)
+		drawString(screen, "REFERENCE  drag: move   wheel/pinch: scale", 16, top+44, colObjSel)
 		drawString(screen, "toggle Position Ref off (toolbar) to resume editing", 16, top+64, colLabel)
 		return
 	}
@@ -1809,7 +1820,7 @@ func (g *Game) drawEditorPanels(screen *ebiten.Image) {
 		return
 	}
 	drawString(screen, "P: pen   drag vertex: move   Alt+drag/pink knob: curve   dbl/Shift+click edge: add   Del: cut   join red ends   Cmd+C/V/X/M: obj", 16, top+44, colLabel)
-	drawString(screen, "C: smooth   Cmd+Z: undo   drag empty: pan (or Space)   wheel: zoom", 16, top+64, colLabel)
+	drawString(screen, "C: smooth   Cmd+Z: undo   drag empty: pan (or Space)   wheel/pinch: zoom", 16, top+64, colLabel)
 }
 
 // drawTimeline draws the scrub strip with keyframe ticks for the selected object

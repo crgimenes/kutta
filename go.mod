@@ -4,9 +4,9 @@ go 1.27.5
 
 require (
 	github.com/crgimenes/filo v0.1.6
-	github.com/crgimenes/glaze v0.0.88
-	github.com/crgimenes/minigui v0.1.18
-	github.com/crgimenes/native v0.1.18
+	github.com/crgimenes/glaze v0.0.89
+	github.com/crgimenes/minigui v0.1.20
+	github.com/crgimenes/native v0.1.19
 	github.com/hajimehoshi/ebiten/v2 v2.10.7
 	golang.org/x/image v0.49.0
 )
